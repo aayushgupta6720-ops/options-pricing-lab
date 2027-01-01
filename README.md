@@ -200,11 +200,13 @@ NSE bhavcopy (daily zip) ──► optlab/market/nse.py      parse options + fut
   close's smile at the same moneyness, moved by how at-the-money vol has moved with the index over the
   last year (`optlab.surface.spot_vol_slope`: about −1.15 vol points per +1% for NIFTY's 30-day vol), so
   a falling day prices options dearer; the Option pricer and Strategy builder say by how much.
+- **`ui/gate.py`** lets two visitors' runs of each page compute at once; the rest wait their turn. All the
+  runs share one Python process, and a crowd of them slowed each other down far more than queueing does.
 - The maths, and what each piece is checked against, is in [docs/models.md](docs/models.md).
 
 ## Testing
 
-249 tests run in CI (`ruff` + `pytest`, about four minutes, no network):
+252 tests run in CI (`ruff` + `pytest`, about four minutes, no network):
 
 - **Models:** Hull's textbook values for prices, Greeks and the 5-step American put; put-call
   parity; tree → Black-Scholes convergence, including the low-vol cases where the tree switches

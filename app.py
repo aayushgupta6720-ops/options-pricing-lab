@@ -12,7 +12,7 @@ Re-assigning their keys at the top of every run keeps them alive.
 import streamlit as st
 
 from optlab.contracts import OptionSpec
-from ui import data
+from ui import data, gate
 
 st.set_page_config(page_title="Options Lab", page_icon=":material/ssid_chart:", layout="wide")
 
@@ -128,4 +128,5 @@ if page.title in {p.title for p in LAB}:
         style=ss.get("in_style") or "european",
     )
 
-page.run()
+with gate.turn(page.title):
+    page.run()
